@@ -1,141 +1,128 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-
-<head>
+  <head>
     <title>Item Display</title>
 
     <script src="item-list.js"></script>
 
     <style>
-        body {
-            font-family: Arial, sans-serif;
-        }
+      body {
+        font-family: Arial, sans-serif;
+      }
 
-        .main-container {
-            width: 450px;
-            margin: 30px;
-        }
+      .main-container {
+        width: 450px;
+        margin: 30px;
+      }
 
-        .select {
-            width: 180px;
-            height: 28px;
-        }
+      .select {
+        width: 180px;
+        height: 28px;
+      }
 
-        .prop-row {
-            display: flex;
-            margin: 8px 0;
-        }
+      .prop-row {
+        display: flex;
+        margin: 8px 0;
+      }
 
-        .prop-name {
-            width: 150px;
-            font-weight: bold;
-        }
+      .prop-name {
+        width: 150px;
+        font-weight: bold;
+      }
     </style>
-</head>
+  </head>
 
-<body>
-
+  <body>
     <div class="main-container">
+      <h2>Item Display</h2>
 
-        <h2>Item Display</h2>
+      <select id="item-list" class="select"></select>
 
-        <select id="item-list" class="select"></select>
+      <hr />
 
-        <hr>
+      <div class="prop-row">
+        <div class="prop-name">ID</div>
+        <div id="item-id"></div>
+      </div>
 
-        <div class="prop-row">
-            <div class="prop-name">ID</div>
-            <div id="item-id"></div>
-        </div>
+      <div class="prop-row">
+        <div class="prop-name">Name</div>
+        <div id="item-name"></div>
+      </div>
 
-        <div class="prop-row">
-            <div class="prop-name">Name</div>
-            <div id="item-name"></div>
-        </div>
+      <div class="prop-row">
+        <div class="prop-name">Category</div>
+        <div id="item-category"></div>
+      </div>
 
-        <div class="prop-row">
-            <div class="prop-name">Category</div>
-            <div id="item-category"></div>
-        </div>
+      <div class="prop-row">
+        <div class="prop-name">Inventory Amt.</div>
+        <div id="item-inventory"></div>
+      </div>
 
-        <div class="prop-row">
-            <div class="prop-name">Inventory Amt.</div>
-            <div id="item-inventory"></div>
-        </div>
-
-        <div class="prop-row">
-            <div class="prop-name">List price</div>
-            <div id="item-price"></div>
-        </div>
-
+      <div class="prop-row">
+        <div class="prop-name">List price</div>
+        <div id="item-price"></div>
+      </div>
     </div>
 
     <script>
+      const select = document.getElementById('item-list');
 
-        const select = document.getElementById("item-list");
+      const itemId = document.getElementById('item-id');
+      const itemName = document.getElementById('item-name');
+      const itemCategory = document.getElementById('item-category');
+      const itemInventory = document.getElementById('item-inventory');
+      const itemPrice = document.getElementById('item-price');
 
-        const itemId = document.getElementById("item-id");
-        const itemName = document.getElementById("item-name");
-        const itemCategory = document.getElementById("item-category");
-        const itemInventory = document.getElementById("item-inventory");
-        const itemPrice = document.getElementById("item-price");
+      // Empty option
+      let option = document.createElement('option');
+      option.value = '';
+      option.text = '';
+      select.appendChild(option);
 
-        // Empty option
-        let option = document.createElement("option");
-        option.value = "";
-        option.text = "";
+      // Add items
+      for (let i = 0; i < items.length; i++) {
+        let option = document.createElement('option');
+        option.value = items[i].id;
+        option.text = items[i].name;
+
         select.appendChild(option);
+      }
 
-        // Add items
+      // Clear data
+      function clearData() {
+        itemId.innerHTML = '';
+        itemName.innerHTML = '';
+        itemCategory.innerHTML = '';
+        itemInventory.innerHTML = '';
+        itemPrice.innerHTML = '';
+      }
+
+      clearData();
+
+      // Display selected item
+      select.addEventListener('change', function () {
+        if (select.value == '') {
+          clearData();
+          return;
+        }
+
+        let selectedItem;
+
         for (let i = 0; i < items.length; i++) {
-
-            let option = document.createElement("option");
-            option.value = items[i].id;
-            option.text = items[i].name;
-
-            select.appendChild(option);
+          if (items[i].id == select.value) {
+            selectedItem = items[i];
+            break;
+          }
         }
 
-        // Clear data
-        function clearData() {
-
-            itemId.innerHTML = "";
-            itemName.innerHTML = "";
-            itemCategory.innerHTML = "";
-            itemInventory.innerHTML = "";
-            itemPrice.innerHTML = "";
-        }
-
-        clearData();
-
-        // Display selected item
-        select.addEventListener("change", function () {
-
-            if (select.value == "") {
-                clearData();
-                return;
-            }
-
-            let selectedItem;
-
-            for (let i = 0; i < items.length; i++) {
-
-                if (items[i].id == select.value) {
-                    selectedItem = items[i];
-                    break;
-                }
-            }
-
-            itemId.innerHTML = selectedItem.id;
-            itemName.innerHTML = selectedItem.name;
-            itemCategory.innerHTML = selectedItem.category;
-            itemInventory.innerHTML = selectedItem.inventory;
-            itemPrice.innerHTML = selectedItem.price;
-
-        });
-
+        itemId.innerHTML = selectedItem.id;
+        itemName.innerHTML = selectedItem.name;
+        itemCategory.innerHTML = selectedItem.category;
+        itemInventory.innerHTML = selectedItem.inventory;
+        itemPrice.innerHTML = selectedItem.price;
+      });
     </script>
-
-</body>
-
+  </body>
 </html>
